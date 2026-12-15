@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Indigo Ana-Digi</string>
+    <string name="theme_label">Glow color</string>
+    <string name="theme_teal">Teal</string>
+    <string name="theme_turquoise">Turquoise</string>
+    <string name="theme_aqua">Aqua green</string>
+    <string name="theme_periwinkle">Periwinkle</string>
+    <string name="seconds_label">Seconds hand</string>
+    <string name="weather_label">Built-in temperature (lower left)</string>
+    <string name="slot_top_left">Top left</string>
+    <string name="slot_top_right">Top right</string>
+    <string name="slot_bottom_right">Bottom right</string>
+    <string name="slot_bottom_left">Bottom left (turn off built-in temperature first)</string>
+</resources>

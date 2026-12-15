@@ -1,0 +1,57 @@
+name: Build watch face APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # A fixed signing key (stored as a repository secret) lets each new build
+      # install over the previous one without uninstalling first.
+      - name: Restore signing key
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            echo "$DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+            echo "Using the stored signing key."
+          else
+            echo "No stored signing key: this build gets a one-off key."
+          fi
+
+      - name: Build
+        run: ./gradlew :watchface:assembleDebug --no-daemon
+
+      - name: Name the APK
+        run: cp watchface/build/outputs/apk/debug/watchface-debug.apk Indigo-AnaDigi.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Indigo-AnaDigi-apk
+          path: Indigo-AnaDigi.apk
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || \
+            gh release create latest --title "Latest build" --prerelease \
+              --notes "Built automatically from main. Download Indigo-AnaDigi.apk and install it with Wear Installer 2."
+          gh release upload latest Indigo-AnaDigi.apk --clobber
+          gh release edit latest --notes "Built automatically from main at ${GITHUB_SHA::7}. Download Indigo-AnaDigi.apk and install it with Wear Installer 2."
