@@ -33,14 +33,14 @@ A gauge ring fills only when the complication sends a range or a goal. Battery d
 
 ## Install from your phone (no computer)
 
-Every push to `main` builds the face on GitHub and attaches **Indigo-AnaDigi.apk** to the repository's **Latest build** release.
+Every pull request is built and checked on GitHub. When a reviewed change is merged into `main`, GitHub builds the face again and attaches **Indigo-AnaDigi.apk** and its SHA-256 fingerprint (`Indigo-AnaDigi.apk.sha256`) to the repository's **Latest build** release.
 
-1. On your phone, open this repository on GitHub, then go to **Releases › Latest build** and download **Indigo-AnaDigi.apk**.
+1. On your phone, open this repository on GitHub, then go to **Releases › Latest build** and download **Indigo-AnaDigi.apk**. Optionally, compare its SHA-256 with the one in the release notes.
 2. On the watch, turn on developer options, **ADB debugging** and **Wireless debugging** (see step 2 below).
 3. Install **Wear Installer 2** from the Play Store, enter the watch's IP address, pair it with the code from **Pair new device**, then pick the APK.
 4. On the watch, long-press the face, tap **+ Add** and choose **Indigo Ana-Digi**. Afterwards, turn off Wireless debugging.
 
-Builds are signed with the same key each time, so a new build installs over the old one and keeps your settings.
+**About updates:** unless a signing key is stored as the repository secret `DEBUG_KEYSTORE_B64`, each build is signed with its own one-off key. A new build then can't install over the old one: uninstall the old face first, which resets its settings. Storing the key (from a computer: Settings › Secrets and variables › Actions) makes every build install as an update.
 
 ## Build and install from a computer
 
@@ -49,8 +49,8 @@ Builds are signed with the same key each time, so a new build installs over the 
 3. **Pair the watch:** in Wireless debugging, tap "Pair new device", then run `adb pair <ip>:<pair-port>` and enter the code. After that, run `adb connect <ip>:<port>`.
 4. **Install:** in Android Studio, pick the `watchface` run configuration and your watch, then click Run. Or from a terminal:
    ```
-   ./gradlew :watchface:assembleDebug
-   adb install watchface/build/outputs/apk/debug/watchface-debug.apk
+   ./gradlew :watchface:assembleRelease
+   adb install watchface/build/outputs/apk/release/watchface-release.apk
    ```
 5. **Choose it:** long-press the current face, swipe to **+ Add**, and pick **Indigo Ana-Digi**.
 

@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # Keeps the SHA-pinned GitHub Actions current (Dependabot updates the pins and comments).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Android Gradle Plugin and the Gradle wrapper.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
