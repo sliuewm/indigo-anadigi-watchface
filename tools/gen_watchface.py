@@ -14,7 +14,7 @@ TRACK = "#FF1C1F52"
 DISC = "#FF07081A"
 THEME = "[CONFIGURATION.theme.0]"
 
-# Hand image placement (from make_hands.py)
+# Hand image placement. Must match the specs printed by make_hands.py (re-run both together).
 HANDS = {
     "hand_hour": dict(x=222, y=105, w=22, h=158, py=0.810127),
     "hand_minute": dict(x=225, y=21, w=16, h=244, py=0.868852),
@@ -72,6 +72,24 @@ def gauge_fill(expr, ind):
             f'{ind}</PartDraw>')
 
 
+def guarded_fill(name, guard, expr, ind):
+    """Only draw the fill arc when its range is valid, so a zero-width range (max == min,
+    or a goal target of 0) can't divide by zero and leave the arc in an undefined state."""
+    i2 = ind + "  "
+    return (f'{ind}<Condition>\n'
+            f'{i2}<Expressions>\n'
+            f'{i2}  <Expression name="{name}"><![CDATA[{guard}]]></Expression>\n'
+            f'{i2}</Expressions>\n'
+            f'{i2}<Compare expression="{name}">\n'
+            f'{gauge_fill(expr, i2 + "  ")}\n'
+            f'{i2}</Compare>\n'
+            f'{ind}</Condition>')
+
+
+RANGED_OK = "[COMPLICATION.RANGED_VALUE_MAX] > [COMPLICATION.RANGED_VALUE_MIN]"
+GOAL_OK = "[COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0"
+
+
 def gauge_value(ind, expr="[COMPLICATION.TEXT]", fmt="%s"):
     return text(8, 32, 76, 28, "jost_regular", 19, TEXT, tmpl(fmt, expr), ind)
 
@@ -114,10 +132,10 @@ def gauge_slot(slot_id, name, x, y, provider, ptype):
         f'{i2}<BoundingOval x="4" y="4" width="84" height="84"/>',
         f'{i2}<Variant mode="AMBIENT" target="alpha" value="0"/>',
         f'{i2}<Complication type="RANGED_VALUE">',
-        gauge_base(i3), gauge_fill(RANGED, i3), gauge_value(i3), gauge_gap(i3),
+        gauge_base(i3), guarded_fill("rangeOk", RANGED_OK, RANGED, i3), gauge_value(i3), gauge_gap(i3),
         f'{i2}</Complication>',
         f'{i2}<Complication type="GOAL_PROGRESS">',
-        gauge_base(i3), gauge_fill(GOAL, i3), gauge_value(i3), gauge_gap(i3),
+        gauge_base(i3), guarded_fill("goalOk", GOAL_OK, GOAL, i3), gauge_value(i3), gauge_gap(i3),
         f'{i2}</Complication>',
         f'{i2}<Complication type="SHORT_TEXT">',
         gauge_base(i3), gauge_value(i3), gauge_gap(i3),

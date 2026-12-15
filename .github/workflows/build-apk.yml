@@ -1,28 +1,43 @@
 name: Build watch face APK
 
+# Builds on every pull request (so changes are tested before review) and on every
+# push to main. Only pushes to main publish the "Latest build" release.
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: write
+# Deny everything by default; each job asks only for what it needs.
+permissions: {}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read        # check out the code; nothing else
+    outputs:
+      sha256: ${{ steps.hash.outputs.sha256 }}
     steps:
-      - uses: actions/checkout@v4
+      # Third-party actions are pinned to full commit SHAs (tags can be moved).
+      # Dependabot keeps these up to date and updates the version comments.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
 
-      - uses: gradle/actions/setup-gradle@v4
+      # Also verifies gradle-wrapper.jar against Gradle's published checksums.
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          validate-wrappers: true
 
       # A fixed signing key (stored as a repository secret) lets each new build
-      # install over the previous one without uninstalling first.
+      # install over the previous one. Without it, each build gets a one-off key.
       - name: Restore signing key
         env:
           DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
@@ -35,23 +50,78 @@ jobs:
             echo "No stored signing key: this build gets a one-off key."
           fi
 
+      # Release build: not debuggable. Signed with the debug key above (personal sideload only).
       - name: Build
-        run: ./gradlew :watchface:assembleDebug --no-daemon
+        run: ./gradlew :watchface:assembleRelease --no-daemon
 
-      - name: Name the APK
-        run: cp watchface/build/outputs/apk/debug/watchface-debug.apk Indigo-AnaDigi.apk
+      - name: Name the APK and record its SHA-256
+        id: hash
+        run: |
+          cp watchface/build/outputs/apk/release/watchface-release.apk Indigo-AnaDigi.apk
+          sha256sum Indigo-AnaDigi.apk | tee Indigo-AnaDigi.apk.sha256
+          echo "sha256=$(cut -d' ' -f1 Indigo-AnaDigi.apk.sha256)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Indigo-AnaDigi-apk
-          path: Indigo-AnaDigi.apk
+          path: |
+            Indigo-AnaDigi.apk
+            Indigo-AnaDigi.apk.sha256
+          retention-days: 30
+          if-no-files-found: error
 
+  # Signed build provenance. GitHub only offers it for public repositories (or
+  # Enterprise Cloud), so this job is skipped while the repository is private.
+  attest:
+    if: ${{ !github.event.repository.private && github.event_name != 'pull_request' }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      attestations: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Indigo-AnaDigi-apk
+      - name: Check the APK still matches the build's SHA-256
+        env:
+          EXPECTED: ${{ needs.build.outputs.sha256 }}
+        run: echo "$EXPECTED  Indigo-AnaDigi.apk" | sha256sum -c -
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: Indigo-AnaDigi.apk
+
+  publish:
+    # Only after a reviewed change lands on main; never for pull requests.
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write       # update the "latest" release
+    concurrency:
+      group: publish-latest
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Indigo-AnaDigi-apk
+
+      - name: Check the APK still matches the build's SHA-256
+        env:
+          EXPECTED: ${{ needs.build.outputs.sha256 }}
+        run: echo "$EXPECTED  Indigo-AnaDigi.apk" | sha256sum -c -
+
+      # Recreate the release so its tag always points at the commit that was built.
       - name: Publish to the "latest" release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA256: ${{ needs.build.outputs.sha256 }}
         run: |
-          gh release view latest >/dev/null 2>&1 || \
-            gh release create latest --title "Latest build" --prerelease \
-              --notes "Built automatically from main. Download Indigo-AnaDigi.apk and install it with Wear Installer 2."
-          gh release upload latest Indigo-AnaDigi.apk --clobber
-          gh release edit latest --notes "Built automatically from main at ${GITHUB_SHA::7}. Download Indigo-AnaDigi.apk and install it with Wear Installer 2."
+          gh release delete latest --cleanup-tag --yes 2>/dev/null || true
+          gh release create latest Indigo-AnaDigi.apk Indigo-AnaDigi.apk.sha256 \
+            --target "$GITHUB_SHA" --title "Latest build" --prerelease \
+            --notes "Built from ${GITHUB_SHA::7}. SHA-256: ${SHA256}. Install Indigo-AnaDigi.apk with Wear Installer 2."

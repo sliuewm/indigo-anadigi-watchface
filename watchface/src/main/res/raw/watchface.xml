@@ -226,12 +226,19 @@
           <Ellipse x="10" y="10" width="72" height="72"><Fill color="#FF07081A"/></Ellipse>
           <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="#FF1C1F52" thickness="3" cap="ROUND"/></Arc>
         </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92" alpha="56">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
-        </PartDraw>
+        <Condition>
+          <Expressions>
+            <Expression name="rangeOk"><![CDATA[[COMPLICATION.RANGED_VALUE_MAX] > [COMPLICATION.RANGED_VALUE_MIN]]]></Expression>
+          </Expressions>
+          <Compare expression="rangeOk">
+            <PartDraw x="0" y="0" width="92" height="92" alpha="56">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
+            </PartDraw>
+            <PartDraw x="0" y="0" width="92" height="92">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
+            </PartDraw>
+          </Compare>
+        </Condition>
         <PartText x="8" y="32" width="76" height="28">
           <Text align="CENTER" ellipsis="TRUE" maxLines="1">
             <Font family="jost_regular" size="19" color="#FFDDE0FF"><Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -259,12 +266,19 @@
           <Ellipse x="10" y="10" width="72" height="72"><Fill color="#FF07081A"/></Ellipse>
           <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="#FF1C1F52" thickness="3" cap="ROUND"/></Arc>
         </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92" alpha="56">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
-        </PartDraw>
+        <Condition>
+          <Expressions>
+            <Expression name="goalOk"><![CDATA[[COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0]]></Expression>
+          </Expressions>
+          <Compare expression="goalOk">
+            <PartDraw x="0" y="0" width="92" height="92" alpha="56">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
+            </PartDraw>
+            <PartDraw x="0" y="0" width="92" height="92">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
+            </PartDraw>
+          </Compare>
+        </Condition>
         <PartText x="8" y="32" width="76" height="28">
           <Text align="CENTER" ellipsis="TRUE" maxLines="1">
             <Font family="jost_regular" size="19" color="#FFDDE0FF"><Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -333,12 +347,19 @@
           <Ellipse x="10" y="10" width="72" height="72"><Fill color="#FF07081A"/></Ellipse>
           <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="#FF1C1F52" thickness="3" cap="ROUND"/></Arc>
         </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92" alpha="56">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
-        </PartDraw>
+        <Condition>
+          <Expressions>
+            <Expression name="rangeOk"><![CDATA[[COMPLICATION.RANGED_VALUE_MAX] > [COMPLICATION.RANGED_VALUE_MIN]]]></Expression>
+          </Expressions>
+          <Compare expression="rangeOk">
+            <PartDraw x="0" y="0" width="92" height="92" alpha="56">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
+            </PartDraw>
+            <PartDraw x="0" y="0" width="92" height="92">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
+            </PartDraw>
+          </Compare>
+        </Condition>
         <PartText x="8" y="32" width="76" height="28">
           <Text align="CENTER" ellipsis="TRUE" maxLines="1">
             <Font family="jost_regular" size="19" color="#FFDDE0FF"><Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -366,12 +387,19 @@
           <Ellipse x="10" y="10" width="72" height="72"><Fill color="#FF07081A"/></Ellipse>
           <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="#FF1C1F52" thickness="3" cap="ROUND"/></Arc>
         </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92" alpha="56">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
-        </PartDraw>
+        <Condition>
+          <Expressions>
+            <Expression name="goalOk"><![CDATA[[COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0]]></Expression>
+          </Expressions>
+          <Compare expression="goalOk">
+            <PartDraw x="0" y="0" width="92" height="92" alpha="56">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
+            </PartDraw>
+            <PartDraw x="0" y="0" width="92" height="92">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
+            </PartDraw>
+          </Compare>
+        </Condition>
         <PartText x="8" y="32" width="76" height="28">
           <Text align="CENTER" ellipsis="TRUE" maxLines="1">
             <Font family="jost_regular" size="19" color="#FFDDE0FF"><Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -440,12 +468,19 @@
           <Ellipse x="10" y="10" width="72" height="72"><Fill color="#FF07081A"/></Ellipse>
           <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="#FF1C1F52" thickness="3" cap="ROUND"/></Arc>
         </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92" alpha="56">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
-        </PartDraw>
+        <Condition>
+          <Expressions>
+            <Expression name="rangeOk"><![CDATA[[COMPLICATION.RANGED_VALUE_MAX] > [COMPLICATION.RANGED_VALUE_MIN]]]></Expression>
+          </Expressions>
+          <Compare expression="rangeOk">
+            <PartDraw x="0" y="0" width="92" height="92" alpha="56">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
+            </PartDraw>
+            <PartDraw x="0" y="0" width="92" height="92">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
+            </PartDraw>
+          </Compare>
+        </Condition>
         <PartText x="8" y="32" width="76" height="28">
           <Text align="CENTER" ellipsis="TRUE" maxLines="1">
             <Font family="jost_regular" size="19" color="#FFDDE0FF"><Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -473,12 +508,19 @@
           <Ellipse x="10" y="10" width="72" height="72"><Fill color="#FF07081A"/></Ellipse>
           <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="#FF1C1F52" thickness="3" cap="ROUND"/></Arc>
         </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92" alpha="56">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
-        </PartDraw>
+        <Condition>
+          <Expressions>
+            <Expression name="goalOk"><![CDATA[[COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0]]></Expression>
+          </Expressions>
+          <Compare expression="goalOk">
+            <PartDraw x="0" y="0" width="92" height="92" alpha="56">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
+            </PartDraw>
+            <PartDraw x="0" y="0" width="92" height="92">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
+            </PartDraw>
+          </Compare>
+        </Condition>
         <PartText x="8" y="32" width="76" height="28">
           <Text align="CENTER" ellipsis="TRUE" maxLines="1">
             <Font family="jost_regular" size="19" color="#FFDDE0FF"><Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -548,12 +590,19 @@
           <Ellipse x="10" y="10" width="72" height="72"><Fill color="#FF07081A"/></Ellipse>
           <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="#FF1C1F52" thickness="3" cap="ROUND"/></Arc>
         </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92" alpha="56">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
-        </PartDraw>
+        <Condition>
+          <Expressions>
+            <Expression name="rangeOk"><![CDATA[[COMPLICATION.RANGED_VALUE_MAX] > [COMPLICATION.RANGED_VALUE_MIN]]]></Expression>
+          </Expressions>
+          <Compare expression="rangeOk">
+            <PartDraw x="0" y="0" width="92" height="92" alpha="56">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
+            </PartDraw>
+            <PartDraw x="0" y="0" width="92" height="92">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + (((clamp(([COMPLICATION.RANGED_VALUE_VALUE]), ([COMPLICATION.RANGED_VALUE_MIN]), ([COMPLICATION.RANGED_VALUE_MAX])) - ([COMPLICATION.RANGED_VALUE_MIN])) / (([COMPLICATION.RANGED_VALUE_MAX]) - ([COMPLICATION.RANGED_VALUE_MIN]))) * (270))"/></Arc>
+            </PartDraw>
+          </Compare>
+        </Condition>
         <PartText x="8" y="32" width="76" height="28">
           <Text align="CENTER" ellipsis="TRUE" maxLines="1">
             <Font family="jost_regular" size="19" color="#FFDDE0FF"><Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -581,12 +630,19 @@
           <Ellipse x="10" y="10" width="72" height="72"><Fill color="#FF07081A"/></Ellipse>
           <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="#FF1C1F52" thickness="3" cap="ROUND"/></Arc>
         </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92" alpha="56">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="92" height="92">
-          <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
-        </PartDraw>
+        <Condition>
+          <Expressions>
+            <Expression name="goalOk"><![CDATA[[COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0]]></Expression>
+          </Expressions>
+          <Compare expression="goalOk">
+            <PartDraw x="0" y="0" width="92" height="92" alpha="56">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="7" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
+            </PartDraw>
+            <PartDraw x="0" y="0" width="92" height="92">
+              <Arc centerX="46" centerY="46" width="80" height="80" startAngle="-135" endAngle="135"><Stroke color="[CONFIGURATION.theme.0]" thickness="3" cap="ROUND"/><Transform target="endAngle" value="-135 + ((clamp(([COMPLICATION.GOAL_PROGRESS_VALUE]) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]), 0, 1)) * (270))"/></Arc>
+            </PartDraw>
+          </Compare>
+        </Condition>
         <PartText x="8" y="32" width="76" height="28">
           <Text align="CENTER" ellipsis="TRUE" maxLines="1">
             <Font family="jost_regular" size="19" color="#FFDDE0FF"><Template><![CDATA[%s]]><Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
