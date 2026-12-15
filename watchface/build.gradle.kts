@@ -14,8 +14,8 @@ android {
         applicationId = "com.example.indigoanadigi"
         minSdk = 34 // Wear OS 5 (OnePlus Watch 3 ships on Wear OS 5)
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     buildTypes {

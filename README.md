@@ -4,32 +4,33 @@ This is an analog-digital watch face built in Google's Watch Face Format, versio
 
 ## What's on it
 
-| Position | Shows | Source |
-|---|---|---|
-| 12, 6, 9 | Numerals | built in |
-| 3 o'clock | Day, date and digital time | built in |
-| Top left | Battery gauge | complication (default: watch battery) |
-| Top right | Steps | complication (default: step count) |
-| Bottom right | Heart rate | complication (default: heart rate) |
-| Bottom left | Temperature, with the ring showing where it sits between today's low and high | built-in Wear OS weather |
+One ring runs around the dial in four arcs. Each arc fills to show its reading, with the number and an icon beside it.
+
+| Position | Shows | The arc fills with | Source |
+|---|---|---|---|
+| 12, 6, 9 | Numerals | | built in |
+| 3 o'clock | Day of the week, date and digital time | | built in |
+| Top left | Battery % | charge, 0 to 100% | the watch's battery level |
+| Top right | Steps today | progress toward your step goal | the watch's step count and goal |
+| Bottom left | Temperature | where it sits between today's low and high | the watch's weather feed |
+| Bottom right | Heart rate | 40 to 180 bpm | the watch's heart-rate complication |
 
 To change settings, long-press the face, then tap **Customize**. You can change:
 - **Glow color:** Teal (default), Turquoise, Aqua green or Periwinkle.
 - **Seconds hand:** on by default. Turning it off is the biggest single battery saving.
-- **Built-in temperature:** on by default. Turn it off if you'd rather put your own complication in the bottom-left gauge.
-- **Each gauge:** tap it to choose a different complication.
-
-A gauge ring fills only when the complication sends a range or a goal. Battery does. Step and heart-rate complications usually send just a number, so those rings show the empty track with the value inside. If your fitness app offers a step goal ("goal progress") complication, that ring will fill toward your goal.
+- **Battery gauge, Steps gauge, Temperature gauge:** on by default. Turn one off to empty that corner, then tap the corner to put any complication there. It's drawn in the same style, and its arc fills if the complication sends a range or a goal.
+- **Bottom right:** heart rate by default. Tap it to pick a different complication.
 
 ## Battery design
 
 - **True-black dial:** unused OLED pixels stay off.
 - **No continuous redraws:** the minute hand steps once a minute. The seconds hand ticks once a second with a 0.1-second settle rather than a smooth sweep, and it's never drawn in always-on mode.
-- **Small files:** the face is vector shapes plus three subset Jost fonts (about 24 KB each). The only images are the hands.
-- **Always-on mode** shows outlined hands, 12 dim markers and the date. Everything else, including all complications, is hidden.
-- **Temperature** comes from the system weather feed, so no extra app or sensor runs.
+- **Readings the watch already has:** battery, steps and temperature are values the watch tracks anyway, so showing them, and filling their arcs, doesn't switch on any sensor.
+- **No live heart-rate sensor:** the face doesn't read the heart-rate sensor itself. It shows the reading from the watch's own heart-rate complication, which updates on the watch's schedule.
+- **Small files:** the face is vector shapes plus three subset Jost fonts (about 24 KB each). The only images are the hands and four 26-pixel icons.
+- **Always-on mode** shows outlined hands, 12 dim markers and the date. Everything else, including every gauge, is hidden.
 
-**OnePlus caveat:** the Watch 3's low-power chip only drives always-on and raise-to-wake for OnePlus's own watch faces. With any third-party face, the main chip does that work. To get the most battery life, turn always-on display off or turn the seconds hand off.
+**OnePlus caveat:** the Watch 3 only runs OnePlus's own watch faces on its low-power chip. Any third-party face, this one included, runs in Smart mode on the main chip, and the watch warns about that when you apply it. To get the most battery life with this face, turn always-on display off or turn the seconds hand off.
 
 ## Install from your phone (no computer)
 
@@ -58,14 +59,19 @@ Once it's installed, turn off Wireless debugging, because leaving it on drains t
 
 ## If something looks off on the watch
 
-- **The temperature gauge shows "--":** the watch isn't getting Wear OS weather data. Turn off **Built-in temperature**, then tap the bottom-left gauge and pick your weather app's complication.
-- **Text sits a pixel or two high or low:** the format centers text in its box, but fonts differ slightly. Adjust the `y` value of that `PartText` in `watchface.xml`.
-- **A gauge is empty:** tap it in Customize and pick a complication. Some providers ask for permission the first time.
+- **Temperature shows "--":** the watch isn't getting weather data. Turn off **Temperature gauge**, then tap the bottom-left corner and pick your weather app's complication.
+- **Steps or battery show nothing or 0:** turn off that gauge in Customize, then tap its corner and pick the matching complication.
+- **Heart rate is blank:** tap the bottom-right corner in Customize and pick your health app's heart-rate complication. Some providers ask for permission the first time.
+- **Heart rate shows a number but its arc stays empty:** the complication sends text the face can't read as a number.
+- **Two readings overlap in one corner:** a complication was added there while the built-in gauge was still on. Turn that gauge off, or set the corner's complication to Empty.
+- **Text sits a pixel or two high or low:** adjust the vertical offsets in `tools/gen_face.py` and regenerate.
 
 ## Files
 
-- `watchface/src/main/res/raw/watchface.xml`: the whole face
-- `watchface/src/main/res/drawable/`: the hand images (white, so they take on the glow color) and the picker preview
+- `watchface/src/main/res/raw/watchface.xml`: the whole face (generated)
+- `watchface/src/main/res/drawable/`: the hands and icons (white, tinted by the face), the black edges drawn under the hands, and the picker preview
 - `watchface/src/main/res/font/`: Jost Light, Regular and Medium, subset to Latin (SIL Open Font License; see `licenses/`)
-- `tools/`: the scripts that generated the XML, hands, fonts and preview. To change geometry, edit `gen_watchface.py` and run `python3 tools/gen_watchface.py watchface/src/main/res/raw/watchface.xml`
+- `tools/gen_face.py`: generates the XML, hands, icons and preview from one set of measurements. To change the design, edit it and run `python3 tools/gen_face.py watchface/src/main/res out/`
+- `tools/render_xml.py`: draws `watchface.xml` with sample data as a check on the generated markup. It is not the watch's renderer
+- `tools/make_fonts.py`: made the subset fonts
 - Build files and the Gradle wrapper come from Google's official Watch Face Format sample (Apache 2.0)
