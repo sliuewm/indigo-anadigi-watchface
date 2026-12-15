@@ -7,9 +7,11 @@
     <string name="theme_aqua">Aqua green</string>
     <string name="theme_periwinkle">Periwinkle</string>
     <string name="seconds_label">Seconds hand</string>
-    <string name="weather_label">Built-in temperature (lower left)</string>
-    <string name="slot_top_left">Top left</string>
-    <string name="slot_top_right">Top right</string>
-    <string name="slot_bottom_right">Bottom right</string>
-    <string name="slot_bottom_left">Bottom left (turn off built-in temperature first)</string>
+    <string name="battery_label">Battery gauge</string>
+    <string name="steps_label">Steps gauge</string>
+    <string name="weather_label">Temperature gauge</string>
+    <string name="slot_battery">Top left (turn off Battery gauge first)</string>
+    <string name="slot_steps">Top right (turn off Steps gauge first)</string>
+    <string name="slot_heart">Bottom right: heart rate</string>
+    <string name="slot_weather">Bottom left (turn off Temperature gauge first)</string>
 </resources>
